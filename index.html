@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Lobi Project AI: assistente local da Flloro Group, com memória e modelos abertos.">
+<title>Lobi Project AI • Flloro Group</title><link rel="icon" href="./logo-dark.svg"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Menu de conversas">
+    <div class="brand"><img class="brand-mark" alt="" src="./logo-dark.svg"><span id="brandName">Lobi Project <span>Ai</span></span><button id="closeMenu" class="icon-btn mobile-only" aria-label="Fechar menu">×</button></div>
+    <button id="newChat" class="button primary wide"><span class="plus">+</span> Nova conversa</button>
+    <div class="history-section"><div class="small-heading">Histórico</div><div id="history" class="history" aria-label="Histórico de conversas"></div></div>
+    <div class="sidebar-bottom"><button id="account" class="nav-button">Conta e sincronização</button>
+      <button class="nav-button" id="openMemory"><svg viewBox="0 0 24 24" fill="none"><path d="M12 18v-6m0 0 3 3m-3-3-3 3M5 20h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2ZM8 8h8"/></svg><span>Memória</span><span class="count" id="memoryCount">0</span></button>
+      <button class="nav-button" id="openSettings"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M10 3h4l.5 2.2 2 .9 2-1 2.9 2.9-1 2 .9 2 2.2.5v4l-2.2.5-.9 2 1 2L18.5 24l-2-1-2 .9-.5 2h-4l-.5-2-2-.9-2 1-2.9-2.9 1-2-.9-2-2.2-.5v-4l2.2-.5.9-2-1-2L5.5 5l2 1 2-.9L10 3Z" transform="translate(1 0) scale(.87)"/></svg><span>Configurações</span></button>
+      <div class="sidebar-note"><span class="privacy-icon">◈</span><div>Modo visitante local ou conta Neon.</div></div>
+    </div>
+  </aside>
+  <button class="scrim" id="scrim" aria-label="Fechar menu"></button>
+  <main class="main">
+    <header class="topbar"><div class="top-left"><button id="menu" class="icon-btn mobile-only" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="chatTitle" class="chat-title">Nova conversa</div></div><div class="top-actions"><button class="model-label" id="modelStatus" title="Gerenciar o modelo de IA"><span id="statusDot" class="status-dot"></span><span id="statusText">IA desativada</span></button><button id="theme" class="icon-btn" aria-label="Alternar tema"><svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></header>
+    <div id="chatScroll" class="chat-scroll">
+      <section class="welcome" id="welcome">
+        <img class="hero-logo" src="./logo-dark.svg" alt="">
+        <h1 id="welcomeTitle">Como posso ajudar?</h1>
+        <p class="welcome-sub">Escreva ou anexe um arquivo. A Lobi escolhe o modelo.</p>
+        <div class="activation" id="activation">
+          <div class="activation-copy"><h2>Ative a inteligência artificial</h2><p id="activationDesc">Llama 3.2 3B Abliterated · Q3. O primeiro acesso baixa cerca de 1,69 GB de pesos. A IA roda no seu dispositivo, sem chave nem cobrança por mensagem.</p></div>
+          <button id="activateButton" class="button primary">Ativar IA</button>
+        </div>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Ajude-me a organizar minhas ideias para um novo projeto."><strong>Organizar ideias</strong><span>Planeje seu próximo projeto.</span></button>
+          <button class="suggestion" data-prompt="Crie uma imagem de uma praia ao pôr do sol em aquarela."><strong>Criar imagem</strong><span>Descreva uma cena.</span></button>
+          <button class="suggestion" data-prompt="Crie um plano de estudos simples e me pergunte qual disciplina quero estudar."><strong>Estudar</strong><span>Aprenda no seu ritmo.</span></button>
+          <button class="suggestion" data-prompt="Pesquise sobre inteligência artificial."><strong>Pesquisar</strong><span>Consulte a Wikipédia.</span></button>
+        </div>
+      </section>
+      <section id="messages" class="messages" aria-live="polite" hidden></section>
+    </div>
+    <section id="engineProgress" class="engine-progress" hidden aria-live="polite"><div class="progress-header"><strong id="progressTitle">Carregando o modelo</strong><span id="progressPercent">0%</span></div><progress id="progressBar" max="100" value="0"></progress><p id="progressText">Preparando…</p></section>
+    <div class="composer-wrap">
+      <div id="feedback" class="feedback" role="status" hidden></div>
+      <div class="tools"><input hidden type="file" id="upload" accept=".pdf,.txt,.csv,.md,.json,image/jpeg,image/png,image/webp,audio/*"><button id="attach">＋ Anexar</button><button id="cloud">Ativar web e imagens</button></div><form id="composer" class="composer"><label class="sr-only" for="message">Mensagem para Lobi Project AI</label><textarea id="message" rows="2" maxlength="1800" placeholder="Digite sua mensagem..." autocomplete="off"></textarea>
+        <div class="composer-bottom"><div class="composer-info"><span class="tiny-mark">✦</span><span id="composerInfo">Llama 3.2 3B · Q3 · Memória ativa</span></div><div class="composer-actions"><button class="button secondary" type="button" id="retry" hidden>Gerar resposta</button><button class="button primary send" id="send" type="submit" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button><button class="button primary send" id="stop" type="button" aria-label="Parar resposta" title="Parar resposta" hidden><span class="stop-square"></span></button></div></div>
+      </form>
+      <p class="disclaimer">Modo local · O primeiro uso de cada modelo baixa de 0,5 a 2 GB.</p>
+    </div>
+    <footer class="footer"><span class="footer-brand"><i></i><b>Flloro</b> Group</span><span class="footer-divider"></span><span>© 2026 Lobi Project AI</span></footer>
+  </main>
+</div>
+
+<dialog id="settingsDialog" class="dialog">
+  <form id="settingsForm" method="dialog">
+    <div class="dialog-heading"><div><h2>Configurações</h2><p>Personalize o seu assistente.</p></div><button class="icon-btn" type="button" data-close="settingsDialog" aria-label="Fechar">×</button></div>
+    <div class="field"><label for="assistantName">Nome do assistente</label><input id="assistantName" maxlength="40" required></div>
+    <div class="field"><label for="mission">Objetivo ou estilo de resposta</label><textarea id="mission" maxlength="1000" rows="3" placeholder="Ex.: me ajude com estudos e projetos de software."></textarea></div>
+    <div class="field"><label><input id="autoRoute" type="checkbox"> Escolher modelo automaticamente</label><label for="modelSelect">Modelo local manual</label><select id="modelSelect"><option value="llamaCompact">Llama 3.2 3B Abliterated · Q3 (padrão)</option><option value="llama">Llama 3.2 3B Abliterated · Q4 (mais precisão)</option><option value="standard">Qwen 2.5 · 1.5B (alternativo)</option><option value="lite">Qwen 2.5 · 0.5B (mais leve)</option><option value="cpu">Qwen 2.5 · CPU (0.5B)</option></select><p class="field-help" id="modelDescription"></p></div>
+    <div class="field" id="localModelOptions"><label for="modelFile">Arquivo GGUF local (opcional)</label><p class="field-help">Se o navegador não conseguir armazenar o modelo, <a id="modelDownload" target="_blank" rel="noopener noreferrer">baixe os pesos exatos</a> e selecione o arquivo. Ele será usado nesta sessão.</p><input type="file" id="modelFile" accept=".gguf"><p class="field-help" id="fileHint"></p></div>
+    <div class="info-panel"><strong>Modelo gratuito e local</strong><p>O Llama roda no próprio dispositivo com Wllama, usando WebGPU quando disponível ou o processador. Reserve vários GB de memória livre e espaço em disco. O primeiro download exige conexão. Pesquisa na Wikipédia e imagens via Hugging Face dependem de conexão.</p></div>
+    <button type="button" class="button secondary wide" id="unloadModel">Desativar modelo da sessão</button>
+    <div class="dialog-actions"><button class="button secondary" type="button" data-close="settingsDialog">Cancelar</button><button class="button primary" type="submit" value="save">Salvar</button></div>
+  </form>
+</dialog>
+<dialog id="memoryDialog" class="dialog memory-dialog">
+  <div class="dialog-heading"><div><h2>Memória do Lobi Project AI</h2><p>Informações que podem melhorar futuras respostas.</p></div><button class="icon-btn" data-close="memoryDialog" type="button" aria-label="Fechar">×</button></div>
+  <label class="toggle-line"><div><strong>Usar memória nas respostas</strong><span>Recupera informações relevantes de conversas anteriores.</span></div><input type="checkbox" id="useMemory" class="switch"></label>
+  <label class="toggle-line"><div><strong>Aprendizado automático</strong><span>Identifica preferências, fatos e correções nas suas mensagens.</span></div><input type="checkbox" id="autoMemory" class="switch"></label>
+  <p class="field-help memory-explanation">As memórias ficam neste navegador. Isso não altera os pesos do modelo; você pode corrigir, apagar ou desativar tudo. Não guarde dados confidenciais.</p>
+  <form id="addMemoryForm" class="memory-entry"><label for="memoryText" class="sr-only">Nova memória</label><textarea id="memoryText" maxlength="500" rows="2" placeholder="Ensine algo ao Lobi Project AI…"></textarea><button class="button primary" type="submit">Salvar memória</button></form>
+  <p id="memoryFeedback" class="memory-feedback" role="status"></p>
+  <div class="memory-list-header"><strong>Memórias salvas</strong><span id="memoryTotal"></span></div><div id="memoryList" class="memory-list"></div>
+  <div class="dialog-actions memory-actions"><button class="button secondary" type="button" id="exportData">Exportar dados</button><button class="button danger" type="button" id="clearMemories">Apagar memórias</button></div>
+</dialog>
+<script type="module" src="./app.mjs?v=6"></script>
+<dialog id="syncDialog">
+<div class="dialog-heading"><div><h2>Conta e sincronização</h2><p>Histórico e memórias em outros dispositivos</p></div><button class="icon-btn" data-close="syncDialog" aria-label="Fechar">×</button></div>
+<form id="credentials"><fieldset id="loginPanel" style="border:0;padding:0;min-width:0">
+<div class="field"><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required></div>
+<div class="field"><label for="password">Senha</label><input type="password" id="password" minlength="8" required autocomplete="current-password"></div>
+<div class="dialog-actions"><button class="button primary" value="login">Entrar</button><button class="button secondary" value="register">Criar conta</button></div>
+<details><summary>Confirmar e-mail</summary><div class="field"><label for="pin">Código recebido</label><input id="pin" inputmode="numeric" autocomplete="one-time-code"></div><button class="button secondary" formnovalidate value="verify">Confirmar código</button></details>
+</fieldset></form>
+<div hidden id="logged"><strong id="who"></strong><div class="dialog-actions"><button class="button secondary" id="refresh">Atualizar do Neon</button><button class="button secondary" id="logout">Sair</button></div></div>
+<p id="syncText" role="status" class="info-panel">Ao entrar, você abre a cópia do Neon. Os dados de visitante continuam neste navegador. Aguarde a indicação de sincronização antes de fechar.</p></dialog></body>
+</html>
